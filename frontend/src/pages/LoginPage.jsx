@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { ROUTE_PATHS } from '../utils/routes';
 
 const GMAIL_REGEX = /^[a-z0-9](?:[a-z0-9.+_-]{0,62}[a-z0-9])?@gmail\.com$/i;
 
@@ -33,7 +34,7 @@ export default function LoginPage() {
 
   React.useEffect(() => {
     if (isAuthenticated) {
-      const dest = location.state?.from?.pathname || '/vehicle-registration';
+      const dest = location.state?.from?.pathname || ROUTE_PATHS.STEP_ONE;
       navigate(dest, { replace: true });
     }
   }, [isAuthenticated, navigate, location.state]);
@@ -78,7 +79,7 @@ export default function LoginPage() {
         await register(name.trim(), trimmedEmail, password);
         toast.success('Account created successfully! Welcome to FleetCollect.');
       }
-      const dest = location.state?.from?.pathname || '/vehicle-registration';
+      const dest = location.state?.from?.pathname || ROUTE_PATHS.STEP_ONE;
       navigate(dest, { replace: true });
     } catch (err) {
       const msg =

@@ -21,6 +21,13 @@ import {
   formatQuantity,
   formatDisplayDate,
 } from '../utils/calculations';
+import {
+  ROUTE_PATHS,
+  buildRoutePlanUrl,
+  buildStepTwoUrl,
+  buildStepThreeUrl,
+  buildStepFourUrl,
+} from '../utils/routes';
 
 export default function PlanOfTheDayPage() {
   const { recordId: paramRecordId } = useParams();
@@ -116,7 +123,7 @@ export default function PlanOfTheDayPage() {
               <button
                 key={v.recordId}
                 type="button"
-                onClick={() => navigate(`/plan-of-the-day/${encodeURIComponent(v.recordId)}`)}
+                onClick={() => navigate(buildRoutePlanUrl(v.recordId))}
                 className="w-full flex items-center justify-between p-3 rounded-xl border border-brand-200 hover:border-brand-500 hover:bg-brand-50 transition-colors"
               >
                 <div>
@@ -135,7 +142,7 @@ export default function PlanOfTheDayPage() {
         ) : (
           <button
             type="button"
-            onClick={() => navigate('/vehicle-registration')}
+            onClick={() => navigate(ROUTE_PATHS.STEP_ONE)}
             className="btn-primary mt-6"
           >
             Register Trip First
@@ -160,7 +167,7 @@ export default function PlanOfTheDayPage() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
-            to={`/collection-details/${encodeURIComponent(vehicle.recordId)}`}
+            to={buildStepTwoUrl(vehicle.recordId)}
             className="btn-secondary py-2 px-3 text-xs"
           >
             <PlusCircle className="h-4 w-4 text-brand-600" />
@@ -168,7 +175,7 @@ export default function PlanOfTheDayPage() {
           </Link>
 
           <Link
-            to={`/trip-expenses/${encodeURIComponent(vehicle.recordId)}`}
+            to={buildStepFourUrl(vehicle.recordId)}
             className="btn-primary py-2 px-3 text-xs"
           >
             Trip Expenses →
@@ -200,7 +207,7 @@ export default function PlanOfTheDayPage() {
                 Go to Shop Collection (Step 2) to add daily shop stops.
               </p>
               <Link
-                to={`/collection-details/${encodeURIComponent(vehicle.recordId)}`}
+                to={buildStepTwoUrl(vehicle.recordId)}
                 className="btn-primary mt-4 py-2 px-4 text-xs"
               >
                 Go to Shop Collection
@@ -256,11 +263,7 @@ export default function PlanOfTheDayPage() {
                       <button
                         type="button"
                         onClick={() =>
-                          navigate(
-                            `/collection-details/${encodeURIComponent(vehicle.recordId)}/${encodeURIComponent(
-                              sc.collectionId
-                            )}`
-                          )
+                          navigate(buildStepTwoUrl(vehicle.recordId, sc.collectionId))
                         }
                         className="text-xs font-bold text-slate-600 hover:text-brand-700 p-1.5 rounded hover:bg-slate-100 inline-flex items-center gap-1"
                         title="Edit Shop Details"
@@ -279,9 +282,7 @@ export default function PlanOfTheDayPage() {
                       </button>
 
                       <Link
-                        to={`/material-collection/${encodeURIComponent(vehicle.recordId)}/${encodeURIComponent(
-                          sc.collectionId
-                        )}`}
+                        to={buildStepThreeUrl(vehicle.recordId, sc.collectionId)}
                         className="btn-primary py-1.5 px-3 text-xs font-bold"
                       >
                         {sc.status === 'submitted' ? 'View Materials' : 'Enter KG →'}

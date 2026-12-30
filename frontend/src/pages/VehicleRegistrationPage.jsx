@@ -10,6 +10,7 @@ import {
 import { vehicleAPI, masterAPI } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { toInputDateValue, generateIdempotencyKey } from '../utils/calculations';
+import { ROUTE_PATHS, buildStepTwoUrl } from '../utils/routes';
 
 const initialFormState = () => ({
   date: toInputDateValue(new Date()),
@@ -223,7 +224,7 @@ export default function VehicleRegistrationPage() {
     if (isLocked && activeRecordId) {
       localStorage.setItem('vc_active_vehicle_id', activeRecordId);
       window.dispatchEvent(new Event('vc:trip-changed'));
-      navigate(`/collection-details/${encodeURIComponent(activeRecordId)}`);
+      navigate(buildStepTwoUrl(activeRecordId));
       return;
     }
 
@@ -254,7 +255,7 @@ export default function VehicleRegistrationPage() {
         `Trip locked for ${savedVehicle.registrationNumber} (${savedVehicle.area}). All pages are now unlocked.`
       );
 
-      navigate(`/collection-details/${encodeURIComponent(savedVehicle.recordId)}`);
+      navigate(buildStepTwoUrl(savedVehicle.recordId));
     } catch (err) {
       const msg = err.response?.data?.message || 'Failed to save trip registration.';
       toast.error(msg);
@@ -309,7 +310,7 @@ export default function VehicleRegistrationPage() {
               </p>
             </div>
           </div>
-          <Link to="/masters" className="btn-primary py-2 px-3 text-xs shrink-0">
+          <Link to={ROUTE_PATHS.MASTERS} className="btn-primary py-2 px-3 text-xs shrink-0">
             Open Masters →
           </Link>
         </div>
@@ -357,7 +358,7 @@ export default function VehicleRegistrationPage() {
                 Vehicle and Trip Info
               </h2>
               {!isLocked && (
-                <Link to="/masters" className="text-[11px] font-bold text-brand-700 hover:underline">
+                <Link to={ROUTE_PATHS.MASTERS} className="text-[11px] font-bold text-brand-700 hover:underline">
                   + Add in Masters
                 </Link>
               )}
@@ -501,7 +502,7 @@ export default function VehicleRegistrationPage() {
                 Driver and Loading Crew Details
               </h2>
               {!isLocked && (
-                <Link to="/masters" className="text-[11px] font-bold text-brand-700 hover:underline">
+                <Link to={ROUTE_PATHS.MASTERS} className="text-[11px] font-bold text-brand-700 hover:underline">
                   + Add Crew in Masters
                 </Link>
               )}

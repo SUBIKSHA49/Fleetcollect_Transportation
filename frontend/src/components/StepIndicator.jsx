@@ -1,6 +1,12 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, Truck, Store, Calculator, Coins } from 'lucide-react';
+import {
+  buildStepOneUrl,
+  buildStepTwoUrl,
+  buildStepThreeUrl,
+  buildStepFourUrl,
+} from '../utils/routes';
 
 const STEPS = [
   {
@@ -8,33 +14,28 @@ const STEPS = [
     title: 'Vehicle Registration',
     subtitle: 'Daily Crew Combo',
     Icon: Truck,
-    path: (recordId) => (recordId ? `/vehicle-registration/${recordId}` : '/vehicle-registration'),
+    path: (recordId) => buildStepOneUrl(recordId),
   },
   {
     number: 2,
     title: 'Collection Details',
     subtitle: 'Day Route Plan',
     Icon: Store,
-    path: (recordId) => (recordId ? `/collection-details/${recordId}` : '/collection-details'),
+    path: (recordId) => buildStepTwoUrl(recordId),
   },
   {
     number: 3,
     title: 'Material Calculation',
     subtitle: 'Quantities in KG',
     Icon: Calculator,
-    path: (recordId, collectionId) =>
-      recordId
-        ? collectionId
-          ? `/material-collection/${recordId}/${collectionId}`
-          : `/collection-details/${recordId}`
-        : '/vehicle-registration',
+    path: (recordId, collectionId) => buildStepThreeUrl(recordId, collectionId),
   },
   {
     number: 4,
     title: 'Trip Expenses & KM',
     subtitle: 'Rent & KM Cost',
     Icon: Coins,
-    path: (recordId) => (recordId ? `/trip-expenses/${recordId}` : '/trip-expenses'),
+    path: (recordId) => buildStepFourUrl(recordId),
   },
 ];
 

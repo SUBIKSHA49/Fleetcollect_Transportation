@@ -24,6 +24,14 @@ import {
   formatDisplayDate,
   MATERIAL_CATEGORIES,
 } from '../utils/calculations';
+import {
+  ROUTE_PATHS,
+  buildRoutePlanUrl,
+  buildStepOneUrl,
+  buildStepTwoUrl,
+  buildStepThreeUrl,
+  buildStepFourUrl,
+} from '../utils/routes';
 
 export default function DashboardPage() {
   const navigate = useNavigate();
@@ -164,7 +172,7 @@ export default function DashboardPage() {
 
           <button
             type="button"
-            onClick={() => navigate('/vehicle-registration')}
+            onClick={() => navigate(ROUTE_PATHS.STEP_ONE)}
             className="btn-primary py-2 px-3 text-xs"
           >
             <PlusCircle className="h-3.5 w-3.5" />
@@ -287,7 +295,7 @@ export default function DashboardPage() {
 
               <button
                 type="button"
-                onClick={() => navigate('/vehicle-registration')}
+                onClick={() => navigate(ROUTE_PATHS.STEP_ONE)}
                 className="text-xs font-bold text-brand-700 hover:underline"
               >
                 + New Trip
@@ -333,28 +341,28 @@ export default function DashboardPage() {
                       <div className="flex items-center justify-end gap-2 pt-1">
                         <button
                           type="button"
-                          onClick={() => navigate(`/plan-of-the-day/${encodeURIComponent(veh.recordId)}`)}
+                          onClick={() => navigate(buildRoutePlanUrl(veh.recordId))}
                           className="text-[11px] font-bold text-slate-600 hover:text-brand-700 p-1"
                         >
                           Day Plan
                         </button>
                         <button
                           type="button"
-                          onClick={() => navigate(`/collection-details/${encodeURIComponent(veh.recordId)}`)}
+                          onClick={() => navigate(buildStepTwoUrl(veh.recordId))}
                           className="text-[11px] font-bold text-brand-700 hover:underline p-1"
                         >
                           + Add Shop
                         </button>
                         <button
                           type="button"
-                          onClick={() => navigate(`/trip-expenses/${encodeURIComponent(veh.recordId)}`)}
+                          onClick={() => navigate(buildStepFourUrl(veh.recordId))}
                           className="text-[11px] font-bold text-slate-700 hover:underline p-1"
                         >
                           Expenses
                         </button>
                         <button
                           type="button"
-                          onClick={() => navigate(`/vehicle-registration/${encodeURIComponent(veh.recordId)}`)}
+                          onClick={() => navigate(buildStepOneUrl(veh.recordId))}
                           className="btn-secondary py-1 px-2 text-[11px]"
                         >
                           Edit
@@ -433,11 +441,7 @@ export default function DashboardPage() {
                       <button
                         type="button"
                         onClick={() =>
-                          navigate(
-                            `/material-collection/${encodeURIComponent(sc.vehicleRecordId)}/${encodeURIComponent(
-                              sc.collectionId
-                            )}`
-                          )
+                          navigate(buildStepThreeUrl(sc.vehicleRecordId, sc.collectionId))
                         }
                         className="btn-primary py-1 px-2.5 text-[11px]"
                       >

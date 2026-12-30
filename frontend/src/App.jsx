@@ -13,6 +13,7 @@ import PlanOfTheDayPage from './pages/PlanOfTheDayPage';
 import MaterialCollectionPage from './pages/MaterialCollectionPage';
 import TripExpensesPage from './pages/TripExpensesPage';
 import DashboardPage from './pages/DashboardPage';
+import { ROUTE_PATHS } from './utils/routes';
 
 function ProtectedPage({ children, requireTrip = false }) {
   const { recordId } = useParams();
@@ -21,7 +22,7 @@ function ProtectedPage({ children, requireTrip = false }) {
   if (requireTrip && !hasActiveTrip) {
     return (
       <ProtectedRoute>
-        <Navigate to="/vehicle-registration" replace />
+        <Navigate to={ROUTE_PATHS.STEP_ONE} replace />
       </ProtectedRoute>
     );
   }
@@ -40,11 +41,11 @@ export default function App() {
         <AuthProvider>
           <ToastContainer />
           <Routes>
-            <Route path="/login" element={<LoginPage />} />
+            <Route path={ROUTE_PATHS.AUTH} element={<LoginPage />} />
 
             {/* Accessible right after login: Masters & Trip Registration */}
             <Route
-              path="/masters"
+              path={ROUTE_PATHS.MASTERS}
               element={
                 <ProtectedPage>
                   <MastersPage />
@@ -54,7 +55,7 @@ export default function App() {
 
             {/* Step 1: Trip Registration */}
             <Route
-              path="/vehicle-registration"
+              path={ROUTE_PATHS.STEP_ONE}
               element={
                 <ProtectedPage>
                   <VehicleRegistrationPage />
@@ -62,7 +63,7 @@ export default function App() {
               }
             />
             <Route
-              path="/vehicle-registration/:recordId"
+              path={`${ROUTE_PATHS.STEP_ONE}/:recordId`}
               element={
                 <ProtectedPage>
                   <VehicleRegistrationPage />
@@ -73,7 +74,7 @@ export default function App() {
             {/* Unlocked only after Trip Registration */}
             {/* Step 2: Shop Collection */}
             <Route
-              path="/collection-details"
+              path={ROUTE_PATHS.STEP_TWO}
               element={
                 <ProtectedPage requireTrip>
                   <CollectionDetailsPage />
@@ -81,7 +82,7 @@ export default function App() {
               }
             />
             <Route
-              path="/collection-details/:recordId"
+              path={`${ROUTE_PATHS.STEP_TWO}/:recordId`}
               element={
                 <ProtectedPage requireTrip>
                   <CollectionDetailsPage />
@@ -89,7 +90,7 @@ export default function App() {
               }
             />
             <Route
-              path="/collection-details/:recordId/:collectionId"
+              path={`${ROUTE_PATHS.STEP_TWO}/:recordId/:collectionId`}
               element={
                 <ProtectedPage requireTrip>
                   <CollectionDetailsPage />
@@ -99,7 +100,7 @@ export default function App() {
 
             {/* Plan of the Day */}
             <Route
-              path="/plan-of-the-day"
+              path={ROUTE_PATHS.ROUTE_PLAN}
               element={
                 <ProtectedPage requireTrip>
                   <PlanOfTheDayPage />
@@ -107,7 +108,7 @@ export default function App() {
               }
             />
             <Route
-              path="/plan-of-the-day/:recordId"
+              path={`${ROUTE_PATHS.ROUTE_PLAN}/:recordId`}
               element={
                 <ProtectedPage requireTrip>
                   <PlanOfTheDayPage />
@@ -117,7 +118,7 @@ export default function App() {
 
             {/* Step 3: Material Calculation */}
             <Route
-              path="/material-collection/:recordId/:collectionId"
+              path={`${ROUTE_PATHS.STEP_THREE}/:recordId/:collectionId`}
               element={
                 <ProtectedPage requireTrip>
                   <MaterialCollectionPage />
@@ -127,7 +128,7 @@ export default function App() {
 
             {/* Step 4: Trip Expenses */}
             <Route
-              path="/trip-expenses"
+              path={ROUTE_PATHS.STEP_FOUR}
               element={
                 <ProtectedPage requireTrip>
                   <TripExpensesPage />
@@ -135,7 +136,7 @@ export default function App() {
               }
             />
             <Route
-              path="/trip-expenses/:recordId"
+              path={`${ROUTE_PATHS.STEP_FOUR}/:recordId`}
               element={
                 <ProtectedPage requireTrip>
                   <TripExpensesPage />
@@ -145,7 +146,7 @@ export default function App() {
 
             {/* Dashboard */}
             <Route
-              path="/dashboard"
+              path={ROUTE_PATHS.OVERVIEW}
               element={
                 <ProtectedPage requireTrip>
                   <DashboardPage />
@@ -153,8 +154,8 @@ export default function App() {
               }
             />
 
-            <Route path="/" element={<Navigate to="/vehicle-registration" replace />} />
-            <Route path="*" element={<Navigate to="/vehicle-registration" replace />} />
+            <Route path="/" element={<Navigate to={ROUTE_PATHS.STEP_ONE} replace />} />
+            <Route path="*" element={<Navigate to={ROUTE_PATHS.STEP_ONE} replace />} />
           </Routes>
         </AuthProvider>
       </ToastProvider>

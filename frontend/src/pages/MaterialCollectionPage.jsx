@@ -18,6 +18,11 @@ import {
   formatQuantity,
   MATERIAL_CATEGORIES,
 } from '../utils/calculations';
+import {
+  buildStepTwoUrl,
+  buildStepFourUrl,
+  buildRoutePlanUrl,
+} from '../utils/routes';
 
 export default function MaterialCollectionPage() {
   const { recordId, collectionId } = useParams();
@@ -62,7 +67,7 @@ export default function MaterialCollectionPage() {
         }
       } catch (err) {
         toast.error(err.response?.data?.message || 'Unable to load shop details.');
-        navigate(`/collection-details/${encodeURIComponent(recordId)}`, { replace: true });
+        navigate(buildStepTwoUrl(recordId), { replace: true });
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -254,7 +259,7 @@ export default function MaterialCollectionPage() {
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <button
                     type="button"
-                    onClick={() => navigate(`/collection-details/${encodeURIComponent(recordId)}`)}
+                    onClick={() => navigate(buildStepTwoUrl(recordId))}
                     className="btn-secondary text-xs"
                     disabled={submitting}
                   >
@@ -283,7 +288,7 @@ export default function MaterialCollectionPage() {
 
                     <button
                       type="button"
-                      onClick={() => navigate(`/trip-expenses/${encodeURIComponent(recordId)}`)}
+                      onClick={() => navigate(buildStepFourUrl(recordId))}
                       className="btn-secondary py-2.5 px-4 text-xs font-bold text-brand-800 border-brand-300 hover:bg-brand-50"
                     >
                       Trip Expenses (Step 4)
@@ -316,7 +321,7 @@ export default function MaterialCollectionPage() {
               Check all daily stops:
             </span>
             <Link
-              to={`/plan-of-the-day/${encodeURIComponent(vehicle.recordId)}`}
+              to={buildRoutePlanUrl(vehicle.recordId)}
               className="text-xs font-bold text-brand-700 hover:underline"
             >
               Plan of the Day →

@@ -20,6 +20,14 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { excelAPI } from '../services/api';
+import {
+  ROUTE_PATHS,
+  buildRoutePlanUrl,
+  buildStepOneUrl,
+  buildStepTwoUrl,
+  buildStepThreeUrl,
+  buildStepFourUrl,
+} from '../utils/routes';
 
 export default function Layout({ children }) {
   const { user, logout } = useAuth();
@@ -55,7 +63,7 @@ export default function Layout({ children }) {
   const handleLogout = async () => {
     await logout();
     toast.info('You have been logged out securely.');
-    navigate('/login');
+    navigate(ROUTE_PATHS.AUTH);
   };
 
   const handleDownloadExcel = async () => {
@@ -85,24 +93,22 @@ export default function Layout({ children }) {
   const mainNavItems = [
     {
       label: 'Masters',
-      to: '/masters',
-      match: '/masters',
+      to: ROUTE_PATHS.MASTERS,
+      match: ROUTE_PATHS.MASTERS,
       Icon: Database,
       locked: false,
     },
     {
       label: 'Dashboard',
-      to: '/dashboard',
-      match: '/dashboard',
+      to: ROUTE_PATHS.OVERVIEW,
+      match: ROUTE_PATHS.OVERVIEW,
       Icon: LayoutDashboard,
       locked: !hasRegisteredTrip,
     },
     {
       label: 'Plan of the Day',
-      to: activeVehicleId
-        ? `/plan-of-the-day/${encodeURIComponent(activeVehicleId)}`
-        : '/plan-of-the-day',
-      match: '/plan-of-the-day',
+      to: buildRoutePlanUrl(activeVehicleId),
+      match: ROUTE_PATHS.ROUTE_PLAN,
       Icon: Route,
       locked: !hasRegisteredTrip,
     },
@@ -113,45 +119,32 @@ export default function Layout({ children }) {
     {
       step: 'Step 1',
       name: 'Trip Registration',
-      to: activeVehicleId
-        ? `/vehicle-registration/${encodeURIComponent(activeVehicleId)}`
-        : '/vehicle-registration',
-      match: '/vehicle-registration',
+      to: buildStepOneUrl(activeVehicleId),
+      match: ROUTE_PATHS.STEP_ONE,
       Icon: Truck,
       locked: false,
     },
     {
       step: 'Step 2',
       name: 'Shop Collection',
-      to: activeVehicleId
-        ? `/collection-details/${encodeURIComponent(activeVehicleId)}`
-        : '/collection-details',
-      match: '/collection-details',
+      to: buildStepTwoUrl(activeVehicleId),
+      match: ROUTE_PATHS.STEP_TWO,
       Icon: Store,
       locked: !hasRegisteredTrip,
     },
     {
       step: 'Step 3',
       name: 'Material Calculation',
-      to:
-        activeVehicleId && activeCollectionId
-          ? `/material-collection/${encodeURIComponent(activeVehicleId)}/${encodeURIComponent(
-              activeCollectionId
-            )}`
-          : activeVehicleId
-          ? `/collection-details/${encodeURIComponent(activeVehicleId)}`
-          : '/vehicle-registration',
-      match: '/material-collection',
+      to: buildStepThreeUrl(activeVehicleId, activeCollectionId),
+      match: ROUTE_PATHS.STEP_THREE,
       Icon: Calculator,
       locked: !hasRegisteredTrip,
     },
     {
       step: 'Step 4',
       name: 'Trip Expenses',
-      to: activeVehicleId
-        ? `/trip-expenses/${encodeURIComponent(activeVehicleId)}`
-        : '/trip-expenses',
-      match: '/trip-expenses',
+      to: buildStepFourUrl(activeVehicleId),
+      match: ROUTE_PATHS.STEP_FOUR,
       Icon: Coins,
       locked: !hasRegisteredTrip,
     },
@@ -160,7 +153,7 @@ export default function Layout({ children }) {
   const handleLockedClick = (label) => {
     toast.info(`Please register a trip first in Trip Registration to access ${label}.`);
     setMobileOpen(false);
-    navigate('/vehicle-registration');
+    navigate(ROUTE_PATHS.STEP_ONE);
   };
 
   const sidebarContent = (
@@ -168,7 +161,7 @@ export default function Layout({ children }) {
       <div className="space-y-6">
         {/* App Logo & Header */}
         <Link
-          to="/vehicle-registration"
+          to={ROUTE_PATHS.STEP_ONE}
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-3 px-2 py-1 group"
         >
@@ -360,7 +353,7 @@ export default function Layout({ children }) {
     <div className="min-h-screen flex flex-col md:flex-row bg-[#F4F8FF] overflow-x-hidden">
       {/* Mobile Top Bar (Sticky) */}
       <header className="md:hidden sticky top-0 z-40 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 shadow-sm select-none">
-        <Link to="/vehicle-registration" className="flex items-center gap-2.5">
+        <Link to={ROUTE_PATHS.STEP_ONE} className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
             <Truck className="h-4 w-4" />
           </div>

@@ -17,6 +17,7 @@ import {
   formatQuantity,
   formatCurrency,
 } from '../utils/calculations';
+import { ROUTE_PATHS, buildStepFourUrl } from '../utils/routes';
 
 export default function TripExpensesPage() {
   const { recordId: paramRecordId } = useParams();
@@ -76,7 +77,7 @@ export default function TripExpensesPage() {
         });
       } catch (err) {
         toast.error(err.response?.data?.message || 'Unable to load trip expenses.');
-        navigate('/vehicle-registration', { replace: true });
+        navigate(ROUTE_PATHS.STEP_ONE, { replace: true });
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -161,7 +162,7 @@ export default function TripExpensesPage() {
       localStorage.removeItem('vc_active_collection_id');
       window.dispatchEvent(new Event('vc:trip-changed'));
       toast.success(data.message || 'Trip completed and lock released.');
-      navigate('/vehicle-registration');
+      navigate(ROUTE_PATHS.STEP_ONE);
     } catch (err) {
       toast.error('Failed to release trip lock.');
     } finally {
@@ -197,7 +198,7 @@ export default function TripExpensesPage() {
               <button
                 key={v.recordId}
                 type="button"
-                onClick={() => navigate(`/trip-expenses/${encodeURIComponent(v.recordId)}`)}
+                onClick={() => navigate(buildStepFourUrl(v.recordId))}
                 className="w-full flex items-center justify-between p-3 rounded-xl border border-brand-200 hover:border-brand-500 hover:bg-brand-50 transition-colors"
               >
                 <div>
@@ -212,7 +213,7 @@ export default function TripExpensesPage() {
         ) : (
           <button
             type="button"
-            onClick={() => navigate('/vehicle-registration')}
+            onClick={() => navigate(ROUTE_PATHS.STEP_ONE)}
             className="btn-primary mt-6"
           >
             Register Trip First
@@ -443,7 +444,7 @@ export default function TripExpensesPage() {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => navigate('/dashboard')}
+                    onClick={() => navigate(ROUTE_PATHS.OVERVIEW)}
                     className="btn-secondary text-xs py-2.5 px-4"
                   >
                     Dashboard

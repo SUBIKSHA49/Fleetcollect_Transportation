@@ -20,6 +20,11 @@ import {
   generateIdempotencyKey,
   calculateDistanceFromCoimbatore,
 } from '../utils/calculations';
+import {
+  ROUTE_PATHS,
+  buildRoutePlanUrl,
+  buildStepThreeUrl,
+} from '../utils/routes';
 
 const MOBILE_REGEX = /^[6-9][0-9]{9}$/;
 
@@ -130,7 +135,7 @@ export default function CollectionDetailsPage() {
         }
       } catch (err) {
         toast.error(err.response?.data?.message || 'Unable to load vehicle details.');
-        navigate('/vehicle-registration', { replace: true });
+        navigate(ROUTE_PATHS.STEP_ONE, { replace: true });
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -319,11 +324,7 @@ export default function CollectionDetailsPage() {
         const saved = await saveShopCore();
         localStorage.setItem('vc_active_collection_id', saved.collectionId);
         toast.success(`Shop #${saved.shopNumber} saved. Proceeding to Material Calculation.`);
-        navigate(
-          `/material-collection/${encodeURIComponent(vehicle.recordId)}/${encodeURIComponent(
-            saved.collectionId
-          )}`
-        );
+        navigate(buildStepThreeUrl(vehicle.recordId, saved.collectionId));
       } catch (err) {
         toast.error(err.response?.data?.message || 'Failed to save shop.');
       } finally {
@@ -334,11 +335,7 @@ export default function CollectionDetailsPage() {
 
     if (latestCollectionId) {
       localStorage.setItem('vc_active_collection_id', latestCollectionId);
-      navigate(
-        `/material-collection/${encodeURIComponent(vehicle.recordId)}/${encodeURIComponent(
-          latestCollectionId
-        )}`
-      );
+      navigate(buildStepThreeUrl(vehicle.recordId, latestCollectionId));
     } else {
       toast.info('Please select and save a shop stop first.');
     }
@@ -354,7 +351,7 @@ export default function CollectionDetailsPage() {
       localStorage.removeItem('vc_active_collection_id');
       window.dispatchEvent(new Event('vc:trip-changed'));
       toast.success(data.message || 'Trip combo completed and lock released.');
-      navigate('/vehicle-registration');
+      navigate(ROUTE_PATHS.STEP_ONE);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to release trip lock.');
     } finally {
@@ -385,7 +382,7 @@ export default function CollectionDetailsPage() {
         </p>
         <button
           type="button"
-          onClick={() => navigate('/vehicle-registration')}
+          onClick={() => navigate(ROUTE_PATHS.STEP_ONE)}
           className="btn-primary mt-6"
         >
           Go to Trip Registration
@@ -407,7 +404,7 @@ export default function CollectionDetailsPage() {
 
               {shopCount > 0 && (
                 <Link
-                  to={`/plan-of-the-day/${encodeURIComponent(vehicle.recordId)}`}
+                  to={buildRoutePlanUrl(vehicle.recordId)}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:text-brand-900 bg-brand-50 border border-brand-200 px-3 py-1.5 rounded-lg transition-colors"
                 >
                   <Route className="h-3.5 w-3.5" />
@@ -492,7 +489,7 @@ export default function CollectionDetailsPage() {
                     </p>
                     <div className="flex flex-wrap items-center gap-3 pt-1">
                       <Link
-                        to="/masters"
+                        to={ROUTE_PATHS.MASTERS}
                         className="font-bold text-brand-700 hover:underline"
                       >
                         + Add Shop under "{vehicle.area}" in Masters
@@ -734,7 +731,7 @@ export default function CollectionDetailsPage() {
               </div>
 
               <Link
-                to={`/plan-of-the-day/${encodeURIComponent(vehicle.recordId)}`}
+                to={buildRoutePlanUrl(vehicle.recordId)}
                 className="btn-secondary py-1 px-3 text-xs"
               >
                 View Plan →
